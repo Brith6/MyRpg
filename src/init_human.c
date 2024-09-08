@@ -31,17 +31,8 @@ player_t *init_hero(void)
     return hero;
 }
 
-pnj_t *init_pnjs(void)
+void init_pnjs(void)
 {
-    pnj_t *no_play = malloc(sizeof(pnj_t));
-    sfVector2f pos = {500, 200};
-
-    no_play->rect = (sfIntRect){0, 640, 64, 64};
-    no_play->m = 0;
-    no_play->man = sfSprite_create();
-    no_play->text_man = SFTCFF("./pictures/man_pnj.png", NULL);
-    sfSprite_setPosition(no_play->man, pos);
-    sfSprite_setTexture(no_play->man, no_play->text_man, sfTrue);
-    sfSprite_setTextureRect(no_play->man, no_play->rect);
-    return no_play;
+    pnjs = malloc(sizeof(all_pnj_t));
+    init_pnj_1();
 }

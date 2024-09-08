@@ -7,12 +7,8 @@
 
 #include "../include/my.h"
 
-void draw_persos(SFRW *window, player_t *hero, pnj_t *no_play)
+void draw_persos(SFRW *window, player_t *hero)
 {
-    no_play->rect = (sfIntRect){0, 640, 64, 64};
-    sfSprite_setScale(no_play->man, (sfVector2f){1, 1});
-    sfSprite_setPosition(no_play->man, (sfVector2f){500, 200});
-    sfRenderWindow_drawSprite(window, no_play->man, NULL);
     if (hero->w == sfTrue) {
         sfSprite_setTextureRect(hero->walk, hero->rect);
         sfRenderWindow_drawSprite(window, hero->walk, NULL);
@@ -21,6 +17,16 @@ void draw_persos(SFRW *window, player_t *hero, pnj_t *no_play)
         sfSprite_setTextureRect(hero->arrow, hero->rect);
         sfRenderWindow_drawSprite(window, hero->arrow, NULL);
     }
-    if (hero->s == sfTrue)
+    if (hero->s == sfTrue) {
+        sfSprite_setTextureRect(hero->sword, hero->rect);
         sfRenderWindow_drawSprite(window, hero->sword, NULL);
+    }
+}
+
+void draw_pnj1(SFRW *window)
+{
+    pnjs->p_1->rect = (sfIntRect){0, 640, 64, 64};
+    sfSprite_setScale(pnjs->p_1->pnj, (sfVector2f){1, 1});
+    sfSprite_setPosition(pnjs->p_1->pnj, (sfVector2f){500, 200});
+    sfRenderWindow_drawSprite(window, pnjs->p_1->pnj, NULL);
 }

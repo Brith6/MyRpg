@@ -44,22 +44,35 @@ typedef struct player_s {
 } player_t;
 
 typedef struct pnj_s {
-    sfSprite *man;
     int m;
-    sfSprite *woman;
-    sfSprite *child;
-    sfTexture *text_man;
-    sfTexture *text_woman;
-    sfTexture *text_child;
+    sfSprite *pnj;
+    sfTexture *text_pnj;
     sfIntRect rect;
 } pnj_t;
 
+typedef struct all_pnj_s {
+    pnj_t *p_1;
+    pnj_t *p_2;
+    pnj_t *p_3;
+    pnj_t *p_4;
+    pnj_t *p_5;
+    pnj_t *p_6;
+    pnj_t *p_7;
+    pnj_t *p_8;
+} all_pnj_t;
+
+extern all_pnj_t *pnjs;
+
+void init_pnjs(void);
+void init_pnj_1(void);
 player_t *init_hero(void);
-pnj_t *init_pnjs(void);
-void converse(pnj_t *no_play, sfRenderWindow *window);
-void message(pnj_t *no_play, sfRenderWindow *window, player_t *hero);
-int move_rect(sfIntRect *rect, int offset, int max_value, sfSprite *my_sprite);
+void freezer(player_t *hero);
+void draw_pnj1(SFRW *window);
+void destroy1(player_t *hero);
+void converse(sfRenderWindow *window);
+void draw_persos(SFRW *window, player_t *hero);
+void message(sfRenderWindow *window, player_t *hero);
 void handle_move(SFRW *window, sfEvent *event, player_t *hero);
-void draw_persos(SFRW *window, player_t *hero, pnj_t *no_play);
+int move_rect(sfIntRect *rect, int offset, int max_value, sfSprite *my_sprite);
 
 #endif

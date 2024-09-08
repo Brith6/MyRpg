@@ -7,6 +7,7 @@
 
 #include "../include/my.h"
 
+all_pnj_t *pnjs;
 sfBool convers;
 
 void handle_attack(SFRW *window, sfEvent *event, player_t *hero)
@@ -22,7 +23,7 @@ void handle_attack(SFRW *window, sfEvent *event, player_t *hero)
     hero->a = sfTrue;
 }
 
-void handle_acts(SFRW *window, sfEvent *event, player_t *hero, pnj_t *no_play)
+void handle_acts(SFRW *window, sfEvent *event, player_t *hero)
 {
     if (event->type == sfEvtClosed)
         sfRenderWindow_close(window);
@@ -38,25 +39,27 @@ void handle_acts(SFRW *window, sfEvent *event, player_t *hero, pnj_t *no_play)
         if (event->key.code == sfKeyA)
             handle_attack(window, event, hero);
         if (event->key.code == sfKeyE)
-            message(no_play, window, hero);
+            message(window, hero);
     }
 }
 
 int principal(SFRW *window, sfEvent *event)
 {
     player_t *hero = init_hero();
-    pnj_t *no_play = init_pnjs();
 
     while (sfRenderWindow_isOpen(window)) {
         while (sfRenderWindow_pollEvent(window, event))
-            handle_acts(window, event, hero, no_play);
+            handle_acts(window, event, hero);
         sfRenderWindow_clear(window, sfBlack);
-        if (convers == sfTrue)
-            draw_persos(window, hero, no_play);
-        else
-            converse(no_play, window);
+        if (convers == sfTrue) {
+            draw_pnj1(window);
+            draw_persos(window, hero);
+        } else
+            converse(window);
         sfRenderWindow_display(window);
     }
+    destroy1(hero);
+    freezer(hero);
     return 0;
 }
 
@@ -67,8 +70,10 @@ int main(void)
     SFRW *window;
     sfEvent event;
 
+    init_pnjs();
     convers = sfTrue;
     window = sfRenderWindow_create(mode, str, sfResize | sfClose, NULL);
     principal(window, &event);
+    sfRenderWindow_destroy(window);
     return 0;
 }
