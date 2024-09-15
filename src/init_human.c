@@ -10,7 +10,7 @@
 player_t *init_hero(void)
 {
     player_t *hero = malloc(sizeof(player_t));
-    sfVector2f pos = {960, 540};
+    sfVector2f pos = {400, 200};
 
     hero->rect = (sfIntRect){0, 640, 64, 64};
     hero->walk = sfSprite_create();
@@ -35,4 +35,7 @@ void init_pnjs(void)
 {
     pnjs = malloc(sizeof(all_pnj_t));
     init_pnj_1();
+    init_pnj_2();
+    init_pnj_3();
+    init_pnj_4();
 }

@@ -43,6 +43,18 @@ void handle_acts(SFRW *window, sfEvent *event, player_t *hero)
     }
 }
 
+void check_collision(SFRW *window, player_t *hero, pnj_t *p)
+{
+    sfVector2f pos = sfSprite_getPosition(hero->walk);
+    sfVector2f sit = sfSprite_getPosition(p->pnj);
+    float distance = sqrt(pow((pos.x - sit.x), 2) + pow((pos.y - sit.y), 2));
+
+    if (distance <= 200)
+        p->col = sfTrue;
+    if (p->col == sfTrue)
+       here_we_go(window, hero, p);
+}
+
 int principal(SFRW *window, sfEvent *event)
 {
     player_t *hero = init_hero();
@@ -56,6 +68,12 @@ int principal(SFRW *window, sfEvent *event)
             draw_persos(window, hero);
         } else
             converse(window);
+        check_collision(window, hero, pnjs->p_2);
+        check_collision(window, hero, pnjs->p_3);
+        check_collision(window, hero, pnjs->p_4);
+        draw_pnj2(window, pnjs->p_2->clock);
+        draw_pnj3(window, pnjs->p_3->clock);
+        draw_pnj4(window, pnjs->p_4->clock);
         sfRenderWindow_display(window);
     }
     destroy1(hero);

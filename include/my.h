@@ -28,8 +28,6 @@
     #include <SFML/System/Clock.h>
     #include <SFML/Graphics/Export.h>
 
-extern sfBool convers;
-
 typedef struct player_s {
     sfSprite *walk;
     sfBool w;
@@ -48,6 +46,9 @@ typedef struct pnj_s {
     sfSprite *pnj;
     sfTexture *text_pnj;
     sfIntRect rect;
+    sfClock *clock;
+    sfCircleShape *circle;
+    sfBool col;
 } pnj_t;
 
 typedef struct all_pnj_s {
@@ -61,17 +62,27 @@ typedef struct all_pnj_s {
     pnj_t *p_8;
 } all_pnj_t;
 
+extern sfBool convers;
 extern all_pnj_t *pnjs;
 
 void init_pnjs(void);
 void init_pnj_1(void);
+void init_pnj_2(void);
+void init_pnj_3(void);
+void init_pnj_4(void);
 player_t *init_hero(void);
 void freezer(player_t *hero);
 void draw_pnj1(SFRW *window);
 void destroy1(player_t *hero);
 void converse(sfRenderWindow *window);
+void move_of_gobs(SFRW *window, pnj_t *p);
+void go_to_hero(player_t *hero, pnj_t *p);
+void draw_pnj2(SFRW *window, sfClock *clock);
+void draw_pnj3(SFRW *window, sfClock *clock);
+void draw_pnj4(SFRW *window, sfClock *clock);
 void draw_persos(SFRW *window, player_t *hero);
 void message(sfRenderWindow *window, player_t *hero);
+void here_we_go(SFRW *window, player_t *hero, pnj_t *p);
 void handle_move(SFRW *window, sfEvent *event, player_t *hero);
 int move_rect(sfIntRect *rect, int offset, int max_value, sfSprite *my_sprite);
 

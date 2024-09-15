@@ -30,3 +30,61 @@ void draw_pnj1(SFRW *window)
     sfSprite_setPosition(pnjs->p_1->pnj, (sfVector2f){500, 200});
     sfRenderWindow_drawSprite(window, pnjs->p_1->pnj, NULL);
 }
+
+void draw_pnj2(SFRW *window, sfClock *clock)
+{
+    sfTime time;
+    float seconds;
+
+    time = sfClock_getElapsedTime(clock);
+    seconds = time.microseconds / 1000000.0;
+    if (seconds > 0.2) {
+        if (pnjs->p_2->col == sfFalse)
+            move_of_gobs(window, pnjs->p_2);
+        else return;
+        sfClock_restart(clock);
+    }
+    sfSprite_setTextureRect(pnjs->p_2->pnj, pnjs->p_2->rect);
+    sfRenderWindow_drawCircleShape(window, pnjs->p_2->circle, NULL);
+    sfRenderWindow_drawSprite(window, pnjs->p_2->pnj, NULL);
+}
+
+void draw_pnj3(SFRW *window, sfClock *clock)
+{
+    sfTime time;
+    float seconds;
+
+    time = sfClock_getElapsedTime(clock);
+    seconds = time.microseconds / 1000000.0;
+    if (seconds > 0.2) {
+        if (pnjs->p_3->col == sfFalse)
+            move_of_gobs(window, pnjs->p_3);
+        else return;
+        if (pnjs->p_3->rect.top == 0)
+            pnjs->p_3->rect.top = 64;
+        if (pnjs->p_3->rect.top == 128)
+            pnjs->p_3->rect.top = 192;
+        sfClock_restart(clock);
+    }
+    sfSprite_setTextureRect(pnjs->p_3->pnj, pnjs->p_3->rect);
+    sfRenderWindow_drawCircleShape(window, pnjs->p_3->circle, NULL);
+    sfRenderWindow_drawSprite(window, pnjs->p_3->pnj, NULL);
+}
+
+void draw_pnj4(SFRW *window, sfClock *clock)
+{
+    sfTime time;
+    float seconds;
+
+    time = sfClock_getElapsedTime(clock);
+    seconds = time.microseconds / 1000000.0;
+    if (seconds > 0.2) {
+        if (pnjs->p_4->col == sfFalse)
+            move_of_gobs(window, pnjs->p_4);
+        else return;
+        sfClock_restart(clock);
+    }
+    sfSprite_setTextureRect(pnjs->p_4->pnj, pnjs->p_4->rect);
+    sfRenderWindow_drawCircleShape(window, pnjs->p_4->circle, NULL);
+    sfRenderWindow_drawSprite(window, pnjs->p_4->pnj, NULL);
+}
