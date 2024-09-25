@@ -17,18 +17,19 @@ player_t *init_hero(void)
     hero->w = sfTrue;
     hero->arrow = sfSprite_create();
     hero->a = sfFalse;
-    hero->sword = sfSprite_create();
-    hero->s = sfFalse;
-    hero->text_walk = SFTCFF("./pictures/moves.png", NULL);
-    hero->text_arrow = SFTCFF("./pictures/flèche_combat.png", NULL);
-    hero->text_sword = SFTCFF("./pictures/sabre.png", NULL);
+    hero->barre = sfSprite_create();
+    hero->barre_text = SFTCFF("./pictures/0_coup.png", NULL);
+    hero->text_walk = SFTCFF("./pictures/sabre.png", NULL);
+    hero->text_arrow = SFTCFF("./pictures/sabre.png", NULL);
     sfSprite_setPosition(hero->walk, pos);
     sfSprite_setPosition(hero->arrow, pos);
-    sfSprite_setPosition(hero->sword, pos);
+    sfSprite_setPosition(hero->barre, (sfVector2f){pos.x + 25, pos.y});
     sfSprite_setTexture(hero->walk, hero->text_walk, sfTrue);
     sfSprite_setTexture(hero->arrow, hero->text_arrow, sfTrue);
-    sfSprite_setTexture(hero->sword, hero->text_sword, sfTrue);
+    sfSprite_setTexture(hero->barre, hero->barre_text, sfTrue);
     sfSprite_setScale(hero->walk, (sfVector2f){2.0, 2.4});
+    sfSprite_setScale(hero->arrow, (sfVector2f){2.0, 2.4});
+    sfSprite_setScale(hero->barre, (sfVector2f){0.1, 0.1});
     return hero;
 }
 
@@ -36,4 +37,7 @@ void init_pnjs(void)
 {
     pnjs = malloc(sizeof(all_pnj_t));
     init_pnj_1();
+    init_pnj_2();
+    init_pnj_3();
+    init_pnj_4();
 }

@@ -32,6 +32,8 @@ void handle_move1(sfEvent *event, player_t *hero, sfVector2f *new_pos)
         hero->rect.top = 704;
         new_pos->x += 12.0;
     }
+    hero->rect.height = 64;
+    hero->rect.width = 64;
 }
 
 void handle_collisions_and_colors(sfRenderWindow *window, player_t *hero,
@@ -56,6 +58,87 @@ void handle_move(sfRenderWindow *window, sfEvent *event, player_t *hero)
     sfVector2f pos = sfSprite_getPosition(hero->walk);
     sfVector2f new_pos = pos;
 
+    sfSprite_setPosition(hero->barre, (sfVector2f){pos.x + 25, pos.y});
     handle_move1(event, hero, &new_pos);
     handle_collisions_and_colors(window, hero, new_pos);
+}
+
+void move_rect2(sfIntRect *rect, int offset, int max_value, sfSprite *my_sprite)
+{
+    if (rect->left + offset <= max_value) {
+        rect->left = rect->left + offset;
+    } else {
+        rect->left = 0;
+        sleep(0.5);
+        rect->top += 64;
+    }
+    if (rect->top == 256) {
+        rect->top = 0;
+    }
+}
+
+void move_of_gobs(SFRW *window, pnj_t *p)
+{
+    sfVector2f pos = sfSprite_getPosition(p->pnj);
+
+    move_rect2(&p->rect, 64, 448, p->pnj);
+    if (p->rect.top == 0)
+        pos.y += 5;
+    else if (p->rect.top == 64)
+        pos.x += 5;
+    if (p->rect.top == 128)
+        pos.y -= 5;
+    else if (p->rect.top == 192)
+        pos.x -= 5;
+    sfSprite_setPosition(p->pnj, pos);
+    sfCircleShape_setPosition(p->circle, (sfVector2f){pos.x - 160, pos.y - 160});
+}
+
+void loop(pnj_t *p, int size)
+{
+    for (; p->rect.left + 64 <= size;) {
+        p->rect.left += 64;
+        return;
+    }
+    p->rect.left = 0;
+}
+
+void go_to_hero(player_t *hero, pnj_t *p, int size)
+{
+    sfVector2f pos = sfSprite_getPosition(hero->walk);
+    sfVector2f posi = sfSprite_getPosition(p->pnj);
+
+    loop(p, size);
+    if (pos.x + 50 < posi.x) {
+        p->rect.top = 192;
+        posi.x -= 5;
+    }
+    if (pos.y + 50 < posi.y) {
+        p->rect.top = 128;
+        posi.y -= 5;
+    }
+    if (posi.x + 50 < pos.x) {
+        p->rect.top = 64;
+        posi.x += 5;
+    }
+    if (posi.y + 50 < pos.y) {
+        p->rect.top = 0;
+        posi.y += 5;
+    }
+    sfSprite_setPosition(p->pnj, posi);
+}
+
+void here_we_go(SFRW *window, player_t *hero, pnj_t *p, int size)
+{
+    sfTime time;
+    float seconds;
+
+    time = sfClock_getElapsedTime(p->clock);
+    seconds = time.microseconds / 1000000.0;
+    if (seconds > 0.05) {
+        go_to_hero(hero, p, size);
+        sfClock_restart(p->clock);
+    }
+    sfSprite_setTextureRect(p->pnj, p->rect);
+    sfRenderWindow_drawSprite(window, p->pnj, NULL);
 }

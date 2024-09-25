@@ -7,6 +7,7 @@
 
 #include "../include/my.h"
 
+int attack;
 all_pnj_t *pnjs;
 sfBool convers;
 sfSprite *collision_sprite;
@@ -20,12 +21,10 @@ static sfSprite* create_collision_sprite(const char *filename)
     sfSprite* sprite = sfSprite_create();
 
     if (!texture) {
-        printf("Erreur de chargement de la texture de collision\n");
         return NULL;
     }
     if (!sprite) {
         sfTexture_destroy(texture);
-        printf("Erreur de création du sprite de collision\n");
         return NULL;
     }
     sfSprite_setTexture(sprite, texture, sfTrue);
@@ -36,13 +35,19 @@ void handle_attack(SFRW *window, sfEvent *event, player_t *hero)
 {
     sfVector2f pos = sfSprite_getPosition(hero->walk);
 
-    hero->s = sfFalse;
-    hero->w = sfFalse;
-    if (512 <= hero->rect.top && hero->rect.top <= 704)
-        hero->rect.top += 512;
-    sfSprite_setPosition(hero->arrow, pos);
-    hero->rect.left = move_rect(&hero->rect, 64, 768, hero->arrow);
-    hero->a = sfTrue;
+    if (attack == 1) {
+        hero->w = sfFalse;
+        if (512 <= hero->rect.top && hero->rect.top <= 704)
+            hero->rect.top = 3488 + (((hero->rect.top - 512) / 64) * 128);
+        sfSprite_setPosition(hero->arrow, (sfVector2f){pos.x - 60, pos.y});
+        hero->rect.height = 128;
+        hero->rect.width = 128;
+        hero->rect.left = move_rect(&hero->rect, 128, 640, hero->arrow);
+        if (hero->rect.left == 0)
+            attack = 0;
+        hero->a = sfTrue;
+        sfSprite_setTextureRect(hero->walk, hero->rect);
+    }
 }
 
 void handle_acts(SFRW *window, sfEvent *event, player_t *hero)
@@ -54,12 +59,14 @@ void handle_acts(SFRW *window, sfEvent *event, player_t *hero)
         if (event->key.code == sfKeyUp || event->key.code == sfKeyLeft ||
             event->key.code == sfKeyDown || event->key.code == sfKeyRight) {
             hero->a = sfFalse;
-            hero->s = sfFalse;
             convers = sfTrue;
             handle_move(window, event, hero);
         }
-        if (event->key.code == sfKeyA)
+        if (event->key.code == sfKeyA || attack == 1) {
+            hero->rect.left = (attack == 1) ? hero->rect.left : 0;
+            attack = 1;
             handle_attack(window, event, hero);
+        }
         if (event->key.code == sfKeyE)
             message(window, hero);
     }
@@ -92,6 +99,39 @@ void set_view(player_t *hero, sfRenderWindow *window)
     sfRenderWindow_setView(window, hero->view);
 }
 
+void check_abord(SFRW *window, player_t *hero, pnj_t *p)
+{
+    sfSprite *spr;
+    sfTexture *text;
+    sfVector2f pos = sfSprite_getPosition(hero->walk);
+    sfVector2f sit = sfSprite_getPosition(p->pnj);
+    float distance = sqrt(pow((pos.x - sit.x), 2) + pow((pos.y - sit.y), 2));
+
+    if (distance <= 70) {
+        spr = sfSprite_create();
+        text = SFTCFF("./pictures/E_nuage.png", NULL);
+        sfVector2f sit = sfSprite_getPosition(pnjs->p_1->pnj);
+        sfSprite_setPosition(spr, (sfVector2f){sit.x + 5, sit.y - 27});
+        sfSprite_setScale(spr, (sfVector2f){0.2, 0.2});
+        sfSprite_setTexture(spr, text, sfTrue);
+        sfRenderWindow_drawSprite(window, spr, NULL);
+    }
+}
+
+void check_collisions(SFRW *window, player_t *hero, pnj_t *p)
+{
+    sfVector2f pos = sfSprite_getPosition(hero->walk);
+    sfVector2f sit = sfSprite_getPosition(p->pnj);
+    float distance = sqrt(pow((pos.x - sit.x), 2) + pow((pos.y - sit.y), 2));
+
+    if (distance <= 200)
+        p->col = sfTrue;
+    if (p->col == sfTrue)
+       here_we_go(window, hero, p, 448);
+    if (distance <= 5)
+       here_we_go(window, hero, p, 640);
+}
+
 int principal(SFRW *window, sfEvent *event)
 {
     player_t *hero = init_hero();
@@ -100,6 +140,7 @@ int principal(SFRW *window, sfEvent *event)
     while (sfRenderWindow_isOpen(window)) {
         while (sfRenderWindow_pollEvent(window, event))
             handle_acts(window, event, hero);
+        handle_attack(window, event, hero);
         in_principal_map(window, hero);
     }
     destroy1(hero);

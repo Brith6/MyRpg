@@ -1,6 +1,14 @@
+/*
+** EPITECH PROJECT, 2024
+** B-MUL-200-COT-2-2-myrpg-ramdon.ogouyomi
+** File description:
+** color.c
+*/
+
 #include <SFML/Graphics.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include "./include/my.h"
 
 // Fonction pour obtenir la couleur du pixel sous le clic
 sfColor get_pixel_color(sfImage *image, sfVector2i click_position) {
