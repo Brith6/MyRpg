@@ -7,6 +7,17 @@
 
 #include "../include/my.h"
 
+player_t *init_hero_2(player_t *hero)
+{
+    sfSprite_setTexture(hero->walk, hero->text_walk, sfTrue);
+    sfSprite_setTexture(hero->arrow, hero->text_arrow, sfTrue);
+    sfSprite_setTexture(hero->barre, hero->barre_text, sfTrue);
+    sfSprite_setScale(hero->walk, (sfVector2f){2.0, 2.4});
+    sfSprite_setScale(hero->arrow, (sfVector2f){2.0, 2.4});
+    sfSprite_setScale(hero->barre, (sfVector2f){0.1, 0.1});
+    return hero;
+}
+
 player_t *init_hero(void)
 {
     player_t *hero = malloc(sizeof(player_t));
@@ -24,13 +35,7 @@ player_t *init_hero(void)
     sfSprite_setPosition(hero->walk, pos);
     sfSprite_setPosition(hero->arrow, pos);
     sfSprite_setPosition(hero->barre, (sfVector2f){pos.x + 25, pos.y});
-    sfSprite_setTexture(hero->walk, hero->text_walk, sfTrue);
-    sfSprite_setTexture(hero->arrow, hero->text_arrow, sfTrue);
-    sfSprite_setTexture(hero->barre, hero->barre_text, sfTrue);
-    sfSprite_setScale(hero->walk, (sfVector2f){2.0, 2.4});
-    sfSprite_setScale(hero->arrow, (sfVector2f){2.0, 2.4});
-    sfSprite_setScale(hero->barre, (sfVector2f){0.1, 0.1});
-    return hero;
+    return init_hero_2(hero);
 }
 
 void init_pnjs(void)

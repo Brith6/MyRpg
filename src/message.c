@@ -12,14 +12,12 @@ void converse(sfRenderWindow *window)
     sfSprite *bar = sfSprite_create();
     sfTexture *text = SFTCFF("./pictures/barre_convers.png", NULL);
 
-    sfSprite_setTexture(bar, text, sfTrue); 
+    sfSprite_setTexture(bar, text, sfTrue);
     sfSprite_setScale(bar, (sfVector2f){2.5, 2.5});
     sfSprite_setPosition(bar, (sfVector2f){175, 290});
-
     sfSprite_setTextureRect(pnjs->p_1->pnj, (sfIntRect){0, 128, 64, 64});
     sfSprite_setScale(pnjs->p_1->pnj, (sfVector2f){5, 5});
     sfSprite_setPosition(pnjs->p_1->pnj, (sfVector2f){100, 650});
-
     sfRenderWindow_drawSprite(window, bar, NULL);
     sfRenderWindow_drawSprite(window, pnjs->p_1->pnj, NULL);
 }

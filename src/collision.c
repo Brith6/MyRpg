@@ -7,7 +7,7 @@
 
 #include "../include/my.h"
 
-sfBool check_collision(sfSprite* collision_sprite, sfVector2f player_pos,
+sfBool check_collision(sfSprite *collision_sprite, sfVector2f player_pos,
     float scale_x, float scale_y)
 {
     sfFloatRect sprite_bounds = sfSprite_getGlobalBounds(collision_sprite);

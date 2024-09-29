@@ -38,7 +38,8 @@ void draw_pnj2(SFRW *window, sfClock *clock)
     if (seconds > 0.2) {
         if (pnjs->p_2->col == sfFalse)
             move_of_gobs(window, pnjs->p_2);
-        else return;
+        else
+            return;
         sfClock_restart(clock);
     }
     sfSprite_setTextureRect(pnjs->p_2->pnj, pnjs->p_2->rect);
@@ -56,7 +57,8 @@ void draw_pnj3(SFRW *window, sfClock *clock)
     if (seconds > 0.2) {
         if (pnjs->p_3->col == sfFalse)
             move_of_gobs(window, pnjs->p_3);
-        else return;
+        else
+            return;
         if (pnjs->p_3->rect.top == 0)
             pnjs->p_3->rect.top = 64;
         if (pnjs->p_3->rect.top == 128)
@@ -78,7 +80,8 @@ void draw_pnj4(SFRW *window, sfClock *clock)
     if (seconds > 0.2) {
         if (pnjs->p_4->col == sfFalse)
             move_of_gobs(window, pnjs->p_4);
-        else return;
+        else
+            return;
         sfClock_restart(clock);
     }
     sfSprite_setTextureRect(pnjs->p_4->pnj, pnjs->p_4->rect);

@@ -17,12 +17,15 @@ void destroy1(player_t *hero)
     sfTexture_destroy(pnjs->p_1->text_pnj);
     sfSprite_destroy(pnjs->p_2->pnj);
     sfTexture_destroy(pnjs->p_2->text_pnj);
+    sfClock_destroy(pnjs->p_2->clock);
     sfCircleShape_destroy(pnjs->p_2->circle);
     sfSprite_destroy(pnjs->p_3->pnj);
     sfTexture_destroy(pnjs->p_3->text_pnj);
+    sfClock_destroy(pnjs->p_3->clock);
     sfCircleShape_destroy(pnjs->p_3->circle);
     sfSprite_destroy(pnjs->p_4->pnj);
     sfTexture_destroy(pnjs->p_4->text_pnj);
+    sfClock_destroy(pnjs->p_4->clock);
     sfCircleShape_destroy(pnjs->p_4->circle);
 }
 
