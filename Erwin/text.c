@@ -5,19 +5,7 @@
 ** text.c
 */
 
-#include "rpg.h"
-
-static sfSprite *create_sprite(char *filename, sfVector2f scale,
-    sfVector2f position)
-{
-    sfTexture *texture = sfTexture_createFromFile(filename, NULL);
-    sfSprite *sprite = sfSprite_create();
-
-    sfSprite_setTexture(sprite, texture, sfTrue);
-    sfSprite_setPosition(sprite, position);
-    sfSprite_setScale(sprite, scale);
-    return sprite;
-}
+#include "../include/my.h"
 
 static char *open_map(char *filename)
 {
@@ -86,12 +74,12 @@ void load_text(sfText* text, sfMusic *music, sfMusic *music1, sfFont* font)
 
 void draw_for_real(sfRenderWindow* window)
 {
-    char *dest = open_map("Text_for_print");
-    sfSprite *world = create_sprite("icee.png", (sfVector2f){0.5, 0.75},
-                                    (sfVector2f){1.75, 1.75});
-    sfMusic *music = sfMusic_createFromFile("Ost_hunter.ogg");
-    sfMusic *music1 = sfMusic_createFromFile("Voix.ogg");
-    sfFont* font = sfFont_createFromFile("Achafsex.ttf");
+    char *dest = open_map("./Erwin/Text_for_print");
+    sfSprite *world = create_sprite("./Erwin/icee.png", (sfVector2f){0.5, 0.75},
+    (sfVector2f){1.75, 1.75});
+    sfMusic *music = sfMusic_createFromFile("./Erwin/Ost_hunter.ogg");
+    sfMusic *music1 = sfMusic_createFromFile("./Erwin/Voix.ogg");
+    sfFont* font = sfFont_createFromFile("./raleway/KONFUCF_.ttf");
     sfText* text = sfText_create();
     sfEvent event;
 

@@ -13,6 +13,7 @@
     #define SIR sfIntRect
     #define MAP_WIDTH 1920
     #define MAP_HEIGHT 1920
+    #include <string.h>
     #include <stdio.h>
     #include <unistd.h>
     #include <stdlib.h>
@@ -117,4 +118,72 @@ sfBool check_collision(sfSprite *collision_sprite, sfVector2f player_pos,
 sfBool check_tree(sfSprite *collision_sprite, sfVector2f player_pos,
     float scale_x, float scale_y);
 
+
+//Bryann
+typedef struct menu_s {
+    sfSprite *bg;
+    sfRectangleShape *opm;
+    sfText *title;
+    sfText *play;
+    sfText *settings;
+    sfText *help;
+    sfText *quit;
+    sfSprite *showop;
+    sfSprite *shadow;
+    sfSprite *button;
+} menu_t;
+
+typedef struct help_s {
+    sfSprite *bg;
+    sfRectangleShape *helpm;
+    sfText *back;
+    sfText *explain;
+} help_t;
+
+typedef struct settings_s {
+    sfSprite *bg;
+    sfSprite *m;
+    sfSprite *p;
+    sfRectangleShape *soundm;
+    sfRectangleShape *resom;
+    sfRectangleShape *movem;
+    sfText *sound;
+    sfText *on;
+    sfText *off;
+    sfText *reso;
+    sfText *r1;
+    sfText *r2;
+    sfText *r3;
+    sfText *r4;
+    sfText *fps;
+    sfText *fpsg;
+    sfText *back;
+} settings_t;
+
+extern sfRenderWindow *window;
+extern sfEvent event;
+extern int opm;
+extern int pass;
+extern int snd;
+extern sfVector2i mouse;
+extern sfSound *zic;
+
+sfSprite *create_sprite(char *filename, sfVector2f scale,
+    sfVector2f position);
+sfSprite *create_sprite1(char *filename, sfVector2f scale);
+sfRectangleShape *init_button(sfVector2f position, sfVector2f size,
+    sfColor bgcolor, sfColor outcolor);
+sfText *writing_on_paper1(char *str, char *find_text,
+    sfVector2f position, sfColor color);
+void create_help(help_t *help);
+void create_sets(menu_t *menu, settings_t *set);
+void game_menu(menu_t *menu, help_t *help, settings_t *set);
+void game_help(menu_t *menu, help_t *help, settings_t *set);
+void game_settings(menu_t *menu, settings_t *set, help_t *help);
+void sound(char *src);
+void toggle_sound(void);
+void toggle_fullscreen(menu_t *menu);
+char *open_maps(const char *maps);
+//Erwin
+void draw_for_real(sfRenderWindow* window);
 #endif
