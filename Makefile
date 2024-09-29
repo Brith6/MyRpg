@@ -9,11 +9,16 @@ CC		= gcc
 
 NAME		=	my_rpg
 
-SRC		=	src/*.c
+CPPFLAGS	= -Iinclude
 
-all:
-	$(CC) -g3 -lcsfml-graphics -lcsfml-window -lcsfml-system \
-	-lm $(SRC) -o $(NAME)
+CSFML		= -lcsfml-graphics -lcsfml-system -lcsfml-audio -lcsfml-window -lm
+
+SRC		= src/*.c
+
+all:		$(NAME)
+
+$(NAME):
+	$(CC) -o $(NAME) -Iinlude $(SRC) $(CFLAGS) $(CPPFLAGS) $(CSFML)
 
 clean:
 		find -type f \( -name "*~" \) -exec rm {} \;
@@ -29,5 +34,6 @@ re:	fclean all
 style:
 		clear
 		coding-style . .
+		clear
 		cat coding-style-reports.log
 		rm -f coding-style-reports.log
