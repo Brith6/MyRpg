@@ -95,6 +95,89 @@ void check_abord(SFRW *window, player_t *hero, pnj_t *p)
     }
 }
 
+/*void check_collisions(SFRW *window, player_t *hero, pnj_t *p)
+{
+    sfVector2f pos = sfSprite_getPosition(hero->walk);
+   /8 sfVector2f sit = sfSprite_getPosition(p->pnj);
+    float distance = sqrt(pow((pos.x - sit.x), 2) + pow((pos.y - sit.y), 2));
+
+    if (distance <= 200)
+        p->col = sfTrue;
+    if (p->col == sfTrue)
+        here_we_go(window, hero, p, 448);
+}*/
+
+static void display_game_over(SFRW *window, player_t *hero)
+{
+    sfTexture *game_over_texture = sfTexture_createFromFile
+    ("./pictures/you_died.png", NULL);
+    sfSprite *game_over_sprite = sfSprite_create();
+    sfVector2f center_pos = {730, 900};
+    sfEvent event;
+
+    sfSprite_setTexture(game_over_sprite, game_over_texture, sfTrue);
+    sfSprite_setPosition(game_over_sprite, center_pos);
+    sfRenderWindow_clear(window, sfWhite);
+    sfRenderWindow_drawSprite(window, game_over_sprite, NULL);
+    sfRenderWindow_display(window);
+    sfSleep(sfSeconds(6));
+    sfSprite_destroy(game_over_sprite);
+    sfTexture_destroy(game_over_texture);
+    hero->zero_text = sfTexture_createFromFile("./pictures/0_coup.png",
+    NULL);
+    sfSprite_setTexture(hero->barre, hero->zero_text, sfTrue);
+    sfRenderWindow_drawSprite(window, hero->barre, NULL);
+    hero->my_bool = 100;
+    return;
+}
+
+static void take_damage1(SFRW *window, player_t *hero)
+{
+    if (hero->my_bool == 20) {
+        hero->four_text = sfTexture_createFromFile("./pictures/4_coup.png",
+        NULL);
+        sfSprite_setTexture(hero->barre, hero->four_text, sfTrue);
+        sfRenderWindow_drawSprite(window, hero->barre, NULL);
+    }
+    if (hero->my_bool == 10) {
+        hero->five_text = sfTexture_createFromFile("./pictures/5_coup.png",
+        NULL);
+        sfSprite_setTexture(hero->barre, hero->five_text, sfTrue);
+        sfRenderWindow_drawSprite(window, hero->barre, NULL);
+    }
+    if (hero->my_bool == -10) {
+        hero->six_text = sfTexture_createFromFile("./pictures/6_coup.png",
+        NULL);
+        sfSprite_setTexture(hero->barre, hero->six_text, sfTrue);
+        sfRenderWindow_drawSprite(window, hero->barre, NULL);
+        display_game_over(window, hero);
+    }
+}
+
+static void take_damage(SFRW *window, player_t *hero)
+{
+    hero->my_bool--;
+    if (hero->my_bool == 80) {
+        hero->one_text = sfTexture_createFromFile("./pictures/1_coup.png",
+        NULL);
+        sfSprite_setTexture(hero->barre, hero->one_text, sfTrue);
+        sfRenderWindow_drawSprite(window, hero->barre, NULL);
+    }
+    if (hero->my_bool == 60) {
+        hero->two_text = sfTexture_createFromFile("./pictures/2_coup.png",
+        NULL);
+        sfSprite_setTexture(hero->barre, hero->two_text, sfTrue);
+        sfRenderWindow_drawSprite(window, hero->barre, NULL);
+    }
+    if (hero->my_bool == 45) {
+        hero->three_text = sfTexture_createFromFile("./pictures/3_coup.png",
+        NULL);
+        sfSprite_setTexture(hero->barre, hero->three_text, sfTrue);
+        sfRenderWindow_drawSprite(window, hero->barre, NULL);
+    }
+    take_damage1(window, hero);
+}
+
 void check_collisions(SFRW *window, player_t *hero, pnj_t *p)
 {
     sfVector2f pos = sfSprite_getPosition(hero->walk);
@@ -103,8 +186,20 @@ void check_collisions(SFRW *window, player_t *hero, pnj_t *p)
 
     if (distance <= 200)
         p->col = sfTrue;
-    if (p->col == sfTrue)
-        here_we_go(window, hero, p, 448);
+    if (p->col == sfTrue) {
+        if (distance < 80 && p->is_alive) {
+            take_damage(window, hero);
+        }
+        if (distance < 70 && hero->a && p->is_alive) {
+            hero->gob++;
+        }
+        if (hero->gob == 15) {
+            p->is_alive = 0;
+            hero->gob = 0;
+        }
+        if (p->is_alive)
+            here_we_go(window, hero, p, 448);
+    }
 }
 
 int principal(SFRW *window, sfEvent *event)

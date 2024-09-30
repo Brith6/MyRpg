@@ -24,11 +24,15 @@ void in_principal_map(sfRenderWindow **window, player_t *hero, sfEvent *event)
         message(*window, hero);
     }
     check_collisions(*window, hero, pnjs->p_2);
+    if (pnjs->p_2->is_alive)
+        draw_pnj2(*window, pnjs->p_2->clock, hero);
     check_collisions(*window, hero, pnjs->p_3);
+    if (pnjs->p_3->is_alive)
+        draw_pnj3(*window, pnjs->p_3->clock, hero);
     check_collisions(*window, hero, pnjs->p_4);
-    draw_pnj2(*window, pnjs->p_2->clock);
-    draw_pnj3(*window, pnjs->p_3->clock);
-    draw_pnj4(*window, pnjs->p_4->clock);
+    if (pnjs->p_4->is_alive)
+        draw_pnj4(*window, pnjs->p_4->clock, hero);
+    sfRenderWindow_display(*window);
 }
 
 sfVector2f limit_player_movement(sfVector2f pos, sfSprite *sprite)

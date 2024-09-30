@@ -56,6 +56,17 @@ typedef struct player_s {
     sfView *mini;
     sfSprite *barre;
     sfTexture *barre_text;
+    sfTexture *zero_text;
+    sfTexture *one_text;
+    sfTexture *two_text;
+    sfTexture *three_text;
+    sfTexture *four_text;
+    sfTexture *five_text;
+    sfTexture *six_text;
+    int my_bool;
+    int gob;
+    int gobe;
+    int gobel;
 } player_t;
 
 typedef struct pnj_s {
@@ -63,6 +74,7 @@ typedef struct pnj_s {
     sfSprite *pnj;
     sfTexture *text_pnj;
     sfIntRect rect;
+    int is_alive;
     sfClock *clock;
     sfCircleShape *circle;
     sfBool col;
@@ -99,9 +111,9 @@ void converse(sfRenderWindow **window, sfEvent *event);
 void move_of_gobs(SFRW *window, pnj_t *p);
 void danse(SFRW *window, sfIntRect *rect);
 int principal(SFRW *window, sfEvent *event);
-void draw_pnj2(SFRW *window, sfClock *clock);
-void draw_pnj3(SFRW *window, sfClock *clock);
-void draw_pnj4(SFRW *window, sfClock *clock);
+void draw_pnj2(SFRW *window, sfClock *clock, player_t *hero);
+void draw_pnj3(SFRW *window, sfClock *clock, player_t *hero);
+void draw_pnj4(SFRW *window, sfClock *clock, player_t *hero);
 void draw_persos(SFRW *window, player_t *hero);
 void display_principal_map(sfRenderWindow *window);
 void message(sfRenderWindow *window, player_t *hero);

@@ -23,6 +23,7 @@ player_t *init_hero(void)
     player_t *hero = malloc(sizeof(player_t));
     sfVector2f pos = {800, 900};
 
+    hero->my_bool = 100;
     hero->rect = (sfIntRect){0, 640, 64, 64};
     hero->walk = sfSprite_create();
     hero->w = sfTrue;
