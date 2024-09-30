@@ -23,8 +23,8 @@ void draw_persos(SFRW *window, player_t *hero)
 
 void draw_pnj1(SFRW *window)
 {
-    sfSprite_setScale(pnjs->p_1->pnj, (sfVector2f){1, 1});
-    sfSprite_setPosition(pnjs->p_1->pnj, (sfVector2f){500, 200});
+    sfSprite_setScale(pnjs->p_1->pnj, (sfVector2f){2.4, 2.4});
+    sfSprite_setPosition(pnjs->p_1->pnj, (sfVector2f){1400, 600});
     sfRenderWindow_drawSprite(window, pnjs->p_1->pnj, NULL);
 }
 

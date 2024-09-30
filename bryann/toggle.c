@@ -7,7 +7,7 @@
 
 #include "../include/my.h"
 
-int i;
+int s;
 
 void sound(char *src)
 {
@@ -23,9 +23,9 @@ void vlp(float num)
     float cur_vol = sfSound_getVolume(zic);
     float new_vol = cur_vol + num;
 
-    i++;
-    if (i > 5)
-        i = 5;
+    s++;
+    if (s > 5)
+        s = 5;
     if (new_vol > 100)
         new_vol = 100;
     sfSound_setVolume(zic, new_vol);
@@ -36,9 +36,9 @@ void vlm(float num)
     float cur_vol = sfSound_getVolume(zic);
     float new_vol = cur_vol - num;
 
-    i--;
-    if (i < 0)
-        i = 0;
+    s--;
+    if (s < 0)
+        s = 0;
     if (new_vol < 0)
         new_vol = 0;
     sfSound_setVolume(zic, new_vol);

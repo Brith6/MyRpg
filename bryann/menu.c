@@ -56,7 +56,7 @@ void if_click(menu_t *menu, help_t *help, settings_t *set, anime_t *anime)
             sfRenderWindow_close(window);
     }
     if (opm == 1)
-        draw_for_real(anime);
+        main_play();
     if (opm == 2)
         sfRenderWindow_close(window);
     if (opm == 3)
@@ -165,7 +165,6 @@ int main(int argc, char **argv)
     create_help(help);
     create_menu(menu);
     create_sets(menu, set);
-    set_erwin(anime);
     sound("./music/bgms.wav");
     window = sfRenderWindow_create(video_mode, "Menu",
     sfResize | sfClose, NULL);

@@ -7,16 +7,37 @@
 
 #include "../include/my.h"
 
+void init_pn(void)
+{
+    strcpy(pnjs->p_1->str[0], "Welcome young adventurer to this village ");
+    strcat(pnjs->p_1->str[0], "full of wonders!!");
+    pnjs->p_1->str[1] = malloc(88 * sizeof(char));
+    strcpy(pnjs->p_1->str[1], "We need a saviour capable of replacing the ");
+    strcat(pnjs->p_1->str[1], "disappearance of our great king SUN WUKONG.");
+    pnjs->p_1->str[2] = malloc(54 * sizeof(char));
+    strcpy(pnjs->p_1->str[2], "First of all, you need to arm yourself ");
+    strcat(pnjs->p_1->str[2], "for fighting.");
+    pnjs->p_1->str[3] = malloc(120 * sizeof(char));
+    strcpy(pnjs->p_1->str[3], "Take this sword and learn how to use it to ");
+    strcat(pnjs->p_1->str[3], "fend off your enemies by pressing the A key.");
+    pnjs->p_1->str[4] = malloc(50 * sizeof(char));
+    strcpy(pnjs->p_1->str[4], "Good luck my young hero ... You'll need it!!");
+}
+
 void init_pnj_1(void)
 {
-    SF ps = {500, 200};
-
     pnjs->p_1 = malloc(sizeof(pnj_t));
     pnjs->p_1->m = 0;
     pnjs->p_1->pnj = sfSprite_create();
     pnjs->p_1->rect = (sfIntRect){0, 640, 64, 64};
     pnjs->p_1->text_pnj = SFTCFF("./pictures/man_pnj.png", NULL);
-    sfSprite_setPosition(pnjs->p_1->pnj, ps);
+    pnjs->p_1->str = malloc(sizeof(char *) * 6);
+    pnjs->p_1->str[0] = malloc(61 * sizeof(char));
+    init_pn();
+    pnjs->p_1->str[5] = NULL;
+    pnjs->p_1->max = 4;
+    sfSprite_setScale(pnjs->p_1->pnj, (SF){2.4, 2.4});
+    sfSprite_setPosition(pnjs->p_1->pnj, (SF){1400, 600});
     sfSprite_setTexture(pnjs->p_1->pnj, pnjs->p_1->text_pnj, sfTrue);
     sfSprite_setTextureRect(pnjs->p_1->pnj, pnjs->p_1->rect);
 }

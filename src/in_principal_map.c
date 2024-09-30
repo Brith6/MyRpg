@@ -7,23 +7,28 @@
 
 #include "../include/my.h"
 
-void in_principal_map(sfRenderWindow *window, player_t *hero)
+void in_principal_map(sfRenderWindow **window, player_t *hero, sfEvent *event)
 {
-    sfRenderWindow_clear(window, sfBlack);
-    display_principal_map(window);
-    check_abord(window, hero, pnjs->p_1);
+    sfRenderWindow_clear(*window, sfBlack);
+    display_principal_map(*window);
+    check_abord(*window, hero, pnjs->p_1);
     if (convers == sfTrue) {
-        draw_pnj1(window);
-        draw_persos(window, hero);
-    } else
-        converse(window);
-    check_collisions(window, hero, pnjs->p_2);
-    check_collisions(window, hero, pnjs->p_3);
-    check_collisions(window, hero, pnjs->p_4);
-    draw_pnj2(window, pnjs->p_2->clock);
-    draw_pnj3(window, pnjs->p_3->clock);
-    draw_pnj4(window, pnjs->p_4->clock);
-    sfRenderWindow_display(window);
+        sfRenderWindow_setView(*window, hero->view);
+        draw_pnj1(*window);
+        draw_persos(*window, hero);
+    }
+    if (convers == sfFalse) {
+        for (; pnjs->p_1->i <= pnjs->p_1->max; pnjs->p_1->i++)
+            converse(window, event);
+        pnjs->p_1->i = 4;
+        message(*window, hero);
+    }
+    check_collisions(*window, hero, pnjs->p_2);
+    check_collisions(*window, hero, pnjs->p_3);
+    check_collisions(*window, hero, pnjs->p_4);
+    draw_pnj2(*window, pnjs->p_2->clock);
+    draw_pnj3(*window, pnjs->p_3->clock);
+    draw_pnj4(*window, pnjs->p_4->clock);
 }
 
 sfVector2f limit_player_movement(sfVector2f pos, sfSprite *sprite)

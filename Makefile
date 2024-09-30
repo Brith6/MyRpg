@@ -15,10 +15,12 @@ CSFML		= -lcsfml-graphics -lcsfml-system -lcsfml-audio -lcsfml-window -lm
 
 SRC		= src/*.c
 
+SRCC		= bryann/*.c
+
 all:		$(NAME)
 
 $(NAME):
-	$(CC) -o $(NAME) -Iinlude $(SRC) $(CFLAGS) $(CPPFLAGS) $(CSFML)
+	$(CC) -o $(NAME) -Iinlude $(SRC) $(SRCC) $(CFLAGS) $(CPPFLAGS) $(CSFML)
 
 clean:
 		find -type f \( -name "*~" \) -exec rm {} \;

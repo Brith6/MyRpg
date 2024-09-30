@@ -32,12 +32,12 @@ static sfSprite *create_collision_sprite(const char *filename)
     return sprite;
 }
 
-int main(void)
+void main_play(void)
 {
     char *str = "#Mon_rpg_sera_meilleur_que_le_votre";
     sfVideoMode mode = {1920, 1080, 64};
-    SFRW *window;
-    sfEvent event;
+    /* SFRW *window; */
+    /* sfEvent event; */
 
     init_pnjs();
     convers = sfTrue;
@@ -46,9 +46,8 @@ int main(void)
     (sfSprite_getTexture(collision_sprite));
     tree_sprite = create_collision_sprite("pictures/treemap.png");
     tree_map = sfTexture_copyToImage(sfSprite_getTexture(tree_sprite));
-    window = sfRenderWindow_create(mode, str, sfResize | sfClose, NULL);
+    //window = sfRenderWindow_create(mode, str, sfResize | sfClose, NULL);
     sfRenderWindow_setFramerateLimit(window, 100);
     principal(window, &event);
     sfRenderWindow_destroy(window);
-    return 0;
 }

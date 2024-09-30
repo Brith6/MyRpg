@@ -65,6 +65,9 @@ typedef struct pnj_s {
     sfClock *clock;
     sfCircleShape *circle;
     sfBool col;
+    char **str;
+    int max;
+    int i;
 } pnj_t;
 
 typedef struct all_pnj_s {
@@ -91,7 +94,7 @@ player_t *init_hero(void);
 void freezer(player_t *hero);
 void draw_pnj1(SFRW *window);
 void destroy1(player_t *hero);
-void converse(sfRenderWindow *window);
+void converse(sfRenderWindow **window, sfEvent *event);
 void move_of_gobs(SFRW *window, pnj_t *p);
 void danse(SFRW *window, sfIntRect *rect);
 int principal(SFRW *window, sfEvent *event);
@@ -106,7 +109,7 @@ void object(SFRW *window, char *name, SF pos, SF scale);
 void check_abord(SFRW *window, player_t *hero, pnj_t *p);
 void open_menu(SFRW **window, sfEvent *event, player_t *hero);
 void check_collisions(SFRW *window, player_t *hero, pnj_t *p);
-void in_principal_map(sfRenderWindow *window, player_t *hero);
+void in_principal_map(sfRenderWindow **window, player_t *hero, sfEvent *event);
 void handle_move(SFRW *window, sfEvent *event, player_t *hero);
 void here_we_go(SFRW *window, player_t *hero, pnj_t *p, int size);
 void display_text(SFRW *window, const char *text, float x, float y);
@@ -117,7 +120,7 @@ sfBool check_collision(sfSprite *collision_sprite, sfVector2f player_pos,
     float scale_x, float scale_y);
 sfBool check_tree(sfSprite *collision_sprite, sfVector2f player_pos,
     float scale_x, float scale_y);
-
+void main_play(void);
 
 //Bryann
 typedef struct menu_s {

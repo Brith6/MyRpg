@@ -42,6 +42,7 @@ void init_pnjs(void)
 {
     pnjs = malloc(sizeof(all_pnj_t));
     init_pnj_1();
+    pnjs->p_1->i = 0;
     init_pnj_2();
     init_pnj_3();
     init_pnj_4();

@@ -85,11 +85,11 @@ void check_abord(SFRW *window, player_t *hero, pnj_t *p)
     sfVector2f sit = sfSprite_getPosition(p->pnj);
     float distance = sqrt(pow((pos.x - sit.x), 2) + pow((pos.y - sit.y), 2));
 
-    if (distance <= 70) {
+    if (distance <= 100 && convers == sfTrue) {
         spr = sfSprite_create();
         text = SFTCFF("./pictures/E_nuage.png", NULL);
-        sfSprite_setPosition(spr, (sfVector2f){sit.x + 5, sit.y - 27});
-        sfSprite_setScale(spr, (sfVector2f){0.2, 0.2});
+        sfSprite_setPosition(spr, (sfVector2f){sit.x + 15, sit.y - 60});
+        sfSprite_setScale(spr, (sfVector2f){0.4, 0.4});
         sfSprite_setTexture(spr, text, sfTrue);
         sfRenderWindow_drawSprite(window, spr, NULL);
     }
@@ -116,7 +116,8 @@ int principal(SFRW *window, sfEvent *event)
         while (sfRenderWindow_pollEvent(window, event))
             handle_acts(window, event, hero);
         handle_attack(window, event, hero);
-        in_principal_map(window, hero);
+        in_principal_map(&window, hero, event);
+        sfRenderWindow_display(window);
     }
     destroy1(hero);
     freezer(hero);
