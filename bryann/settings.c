@@ -7,21 +7,42 @@
 
 #include "../include/my.h"
 
+
+static void if_click1_1(settings_t *set, sfVector2i m)
+{
+    if (sfFloatRect_contains(&(sfFloatRect){400, 225, 200, 60}, m.x, m.y)) {
+        pass = 1;
+        sfText_setColor(set->on, sfCyan);
+    }
+    if (sfFloatRect_contains(&(sfFloatRect){400, 300, 200, 60}, m.x, m.y)) {
+        pass = 2;
+        sfText_setColor(set->off, sfCyan);
+    }
+    if (sfFloatRect_contains(&(sfFloatRect){1200, 390, 100, 100}, m.x, m.y))
+        vlp(0.05);
+    if (sfFloatRect_contains(&(sfFloatRect){1320, 420, 100, 100}, m.x, m.y))
+        vlm(0.05);
+}
+
 void if_click1(settings_t *set)
 {
     sfVector2i m = sfMouse_getPositionRenderWindow(window);
 
     if (event.type == sfEvtMouseButtonPressed) {
-        if (sfFloatRect_contains(&(sfFloatRect){400, 225, 200, 60}, m.x, m.y))
-            pass = 1;
-        if (sfFloatRect_contains(&(sfFloatRect){400, 300, 200, 60}, m.x, m.y))
-            pass = 2;
-        if (sfFloatRect_contains(&(sfFloatRect){1200, 225, 300, 60}, m.x, m.y))
+        if_click1_1(set, m);
+        if (sfFloatRect_contains(&(sfFloatRect){1200, 225, 300, 60},
+            m.x, m.y)) {
             snd = 1;
-        if (sfFloatRect_contains(&(sfFloatRect){1200, 300, 300, 60}, m.x, m.y))
+            sfText_setColor(set->r1, sfCyan);
+        }
+        if (sfFloatRect_contains(&(sfFloatRect){1200, 300, 300, 60},
+            m.x, m.y)) {
             snd = 2;
+            sfText_setColor(set->r2, sfCyan);
+        }
     }
-    if (sfFloatRect_contains(&(sfFloatRect){66, 900, 120, 60}, m.x, m.y))
+    if (sfFloatRect_contains(&(sfFloatRect){66, 900, 120, 60}, m.x, m.y)
+        && opm != 5)
         sfText_setColor(set->back, sfBlack);
     else
         sfText_setColor(set->back, sfWhite);
@@ -43,26 +64,43 @@ static void show_option1_1(menu_t *menu, sfVector2i m)
     }
 }
 
+static void is_hover1_1(settings_t *set, sfVector2i m)
+{
+    if (sfFloatRect_contains(&(sfFloatRect){400, 225, 200, 60}, m.x, m.y)
+        && pass != 1)
+        sfText_setColor(set->on, (sfColor){64, 64, 64, 255});
+    else
+        sfText_setColor(set->on, sfWhite);
+    if (sfFloatRect_contains(&(sfFloatRect){400, 300, 200, 60}, m.x, m.y)
+        && pass != 2)
+        sfText_setColor(set->off, (sfColor){64, 64, 64, 255});
+    else
+        sfText_setColor(set->off, sfWhite);
+    if (sfFloatRect_contains(&(sfFloatRect){1200, 225, 300, 60}, m.x, m.y)
+        && snd != 1)
+        sfText_setColor(set->r1, (sfColor){64, 64, 64, 255});
+    else
+        sfText_setColor(set->r1, sfWhite);
+}
+
 void is_hover1(settings_t *set)
 {
     sfVector2i m = sfMouse_getPositionRenderWindow(window);
 
-    if (sfFloatRect_contains(&(sfFloatRect){400, 225, 200, 60}, m.x, m.y))
-        sfText_setColor(set->on, (sfColor){64, 64, 64, 255});
-    else
-        sfText_setColor(set->on, sfWhite);
-    if (sfFloatRect_contains(&(sfFloatRect){400, 300, 200, 60}, m.x, m.y))
-        sfText_setColor(set->off, (sfColor){64, 64, 64, 255});
-    else
-        sfText_setColor(set->off, sfWhite);
-    if (sfFloatRect_contains(&(sfFloatRect){1200, 225, 300, 60}, m.x, m.y))
-        sfText_setColor(set->r1, (sfColor){64, 64, 64, 255});
-    else
-        sfText_setColor(set->r1, sfWhite);
-    if (sfFloatRect_contains(&(sfFloatRect){1200, 300, 300, 60}, m.x, m.y))
+    is_hover1_1(set, m);
+    if (sfFloatRect_contains(&(sfFloatRect){1200, 300, 300, 60}, m.x, m.y)
+        && snd != 2)
         sfText_setColor(set->r2, (sfColor){64, 64, 64, 255});
     else
         sfText_setColor(set->r2, sfWhite);
+    if (sfFloatRect_contains(&(sfFloatRect){1200, 390, 100, 100}, m.x, m.y))
+        sfSprite_setScale(set->p, (sfVector2f){0.22, 0.22});
+    else
+        sfSprite_setScale(set->p, (sfVector2f){0.2, 0.2});
+    if (sfFloatRect_contains(&(sfFloatRect){1320, 420, 100, 100}, m.x, m.y))
+        sfSprite_setScale(set->m, (sfVector2f){0.15, 0.22});
+    else
+        sfSprite_setScale(set->m, (sfVector2f){0.13, 0.2});
 }
 
 void show_option1(menu_t *menu)
@@ -139,6 +177,9 @@ static void draw_set(settings_t *set)
     sfRenderWindow_drawRectangleShape(window, set->soundm, NULL);
     sfRenderWindow_drawRectangleShape(window, set->movem, NULL);
     sfRenderWindow_drawText(window, set->sound, NULL);
+    sfRenderWindow_drawText(window, set->on, NULL);
+    sfRenderWindow_drawText(window, set->off, NULL);
+    sfRenderWindow_drawText(window, set->back, NULL);
 }
 
 void game_settings(menu_t *menu, settings_t *set, help_t *help)
@@ -146,13 +187,12 @@ void game_settings(menu_t *menu, settings_t *set, help_t *help)
     mouse = sfMouse_getPositionRenderWindow(window);
     if (event.type == sfEvtMouseButtonPressed) {
         if (sfFloatRect_contains(&(sfFloatRect){66, 900, 200, 60},
-            mouse.x, mouse.y))
+            mouse.x, mouse.y)) {
             opm = 5;
+            sfText_setColor(set->back, sfCyan);
+        }
     }
     draw_set(set);
-    sfRenderWindow_drawText(window, set->on, NULL);
-    sfRenderWindow_drawText(window, set->off, NULL);
-    sfRenderWindow_drawText(window, set->back, NULL);
     sfRenderWindow_drawRectangleShape(window, set->resom, NULL);
     sfRenderWindow_drawText(window, set->reso, NULL);
     sfRenderWindow_drawText(window, set->r1, NULL);

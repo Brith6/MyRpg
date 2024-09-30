@@ -9,7 +9,7 @@
 
 void create_help(help_t *help)
 {
-    char *mes = open_maps("./src/help");
+    char *mes = open_maps("./bryann/help");
 
     help->bg = create_sprite("./pictures/bgh1.jpg", (sfVector2f){1.353, 1.311},
         (sfVector2f){0, -200});
@@ -26,11 +26,13 @@ void game_help(menu_t *menu, help_t *help, settings_t *set)
     mouse = sfMouse_getPositionRenderWindow(window);
     if (event.type == sfEvtMouseButtonPressed) {
         if (sfFloatRect_contains(&(sfFloatRect){66, 900, 200, 60},
-            mouse.x, mouse.y))
+            mouse.x, mouse.y)) {
             opm = 5;
+            sfText_setColor(help->back, sfCyan);
+        }
     }
     if (sfFloatRect_contains(&(sfFloatRect){66, 900, 120, 60},
-        mouse.x, mouse.y))
+        mouse.x, mouse.y) && opm != 5)
         sfText_setColor(help->back, sfBlack);
     else
         sfText_setColor(help->back, sfWhite);

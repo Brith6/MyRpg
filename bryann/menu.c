@@ -15,33 +15,48 @@ sfEvent event;
 sfVector2i mouse;
 sfSound *zic;
 
-static void cond_click(menu_t *menu, help_t *help, settings_t *set)
+static void cond_click1(menu_t *menu, sfVector2i mouse)
+{
+    if (sfFloatRect_contains(&(sfFloatRect){190, 350, 200, 60},
+        mouse.x, mouse.y)) {
+        opm = 1;
+        sfText_setColor(menu->play, sfCyan);
+    }
+    if (sfFloatRect_contains(&(sfFloatRect){190, 650, 200, 60},
+        mouse.x, mouse.y)) {
+        opm = 2;
+        sfText_setColor(menu->quit, sfCyan);
+    }
+}
+
+static void cond_click(menu_t *menu)
 {
     sfVector2i mouse = sfMouse_getPositionRenderWindow(window);
 
     if (event.type == sfEvtMouseButtonPressed) {
-        if (sfFloatRect_contains(&(sfFloatRect){190, 350, 200, 60},
-            mouse.x, mouse.y))
-            opm = 1;
-        if (sfFloatRect_contains(&(sfFloatRect){190, 650, 200, 60},
-            mouse.x, mouse.y))
-            opm = 2;
+        cond_click1(menu, mouse);
         if (sfFloatRect_contains(&(sfFloatRect){190, 550, 200, 60},
-            mouse.x, mouse.y))
+            mouse.x, mouse.y)) {
             opm = 3;
+            sfText_setColor(menu->help, sfCyan);
+        }
         if (sfFloatRect_contains(&(sfFloatRect){190, 450, 200, 60},
-            mouse.x, mouse.y))
+            mouse.x, mouse.y)) {
             opm = 4;
+            sfText_setColor(menu->settings, sfCyan);
+        }
     }
 }
 
-void if_click(menu_t *menu, help_t *help, settings_t *set)
+void if_click(menu_t *menu, help_t *help, settings_t *set, anime_t *anime)
 {
-    cond_click(menu, help, set);
+    cond_click(menu);
     while (sfRenderWindow_pollEvent(window, &event)) {
         if (event.type == sfEvtClosed)
             sfRenderWindow_close(window);
     }
+    if (opm == 1)
+        draw_for_real(anime);
     if (opm == 2)
         sfRenderWindow_close(window);
     if (opm == 3)
@@ -52,23 +67,32 @@ void if_click(menu_t *menu, help_t *help, settings_t *set)
         game_menu(menu, help, set);
 }
 
+static void is_hover_1(menu_t *menu, sfVector2i m)
+{
+    if (sfFloatRect_contains(&(sfFloatRect){190, 650, 200, 60}, m.x, m.y)
+        && opm != 2)
+        sfText_setColor(menu->quit, (sfColor){128, 128, 128, 255});
+    else
+        sfText_setColor(menu->quit, sfWhite);
+    if (sfFloatRect_contains(&(sfFloatRect){190, 550, 200, 60}, m.x, m.y)
+        && opm != 3)
+        sfText_setColor(menu->help, (sfColor){128, 128, 128, 255});
+    else
+        sfText_setColor(menu->help, sfWhite);
+}
+
 void is_hover(menu_t *menu)
 {
     sfVector2i m = sfMouse_getPositionRenderWindow(window);
 
-    if (sfFloatRect_contains(&(sfFloatRect){190, 650, 200, 60}, m.x, m.y))
-        sfText_setColor(menu->quit, (sfColor){128, 128, 128, 255});
-    else
-        sfText_setColor(menu->quit, sfWhite);
-    if (sfFloatRect_contains(&(sfFloatRect){190, 550, 200, 60}, m.x, m.y))
-        sfText_setColor(menu->help, (sfColor){128, 128, 128, 255});
-    else
-        sfText_setColor(menu->help, sfWhite);
-    if (sfFloatRect_contains(&(sfFloatRect){190, 450, 200, 60}, m.x, m.y))
+    is_hover_1(menu, m);
+    if (sfFloatRect_contains(&(sfFloatRect){190, 450, 200, 60}, m.x, m.y)
+        && opm != 4)
         sfText_setColor(menu->settings, (sfColor){128, 128, 128, 255});
     else
         sfText_setColor(menu->settings, sfWhite);
-    if (sfFloatRect_contains(&(sfFloatRect){190, 350, 200, 60}, m.x, m.y))
+    if (sfFloatRect_contains(&(sfFloatRect){190, 350, 200, 60}, m.x, m.y)
+        && opm != 1)
         sfText_setColor(menu->play, (sfColor){128, 128, 128, 255});
     else
         sfText_setColor(menu->play, sfWhite);
@@ -136,17 +160,19 @@ int main(int argc, char **argv)
     menu_t *menu = malloc(sizeof(menu_t));
     settings_t *set = malloc(sizeof(settings_t));
     help_t *help = malloc(sizeof(help_t));
+    anime_t *anime = malloc(sizeof(anime_t));
 
     create_help(help);
     create_menu(menu);
     create_sets(menu, set);
+    set_erwin(anime);
     sound("./music/bgms.wav");
     window = sfRenderWindow_create(video_mode, "Menu",
     sfResize | sfClose, NULL);
     while (sfRenderWindow_isOpen(window)) {
         sfRenderWindow_clear(window, sfWhite);
         game_menu(menu, help, set);
-        if_click(menu, help, set);
+        if_click(menu, help, set, anime);
         toggle_fullscreen(menu);
         toggle_sound();
         sfRenderWindow_display(window);

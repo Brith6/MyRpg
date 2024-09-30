@@ -29,7 +29,7 @@ static char *open_map(char *filename)
     return dest;
 }
 
-void draw_text(sfRenderWindow *window, char *text, sfFont* font)
+static void draw_text(char *text, sfFont* font)
 {
     sfText *sf_text;
 
@@ -40,7 +40,7 @@ void draw_text(sfRenderWindow *window, char *text, sfFont* font)
     sfRenderWindow_drawText(window, sf_text, NULL);
 }
 
-void draw_text_char_by_char(sfRenderWindow *window, char *text, sfFont *font)
+void draw_text_char_by_char(char *text, anime_t *anime)
 {
     int len;
     char *temp_text;
@@ -52,45 +52,34 @@ void draw_text_char_by_char(sfRenderWindow *window, char *text, sfFont *font)
         temp_text[i + 1] = '\0';
         if (text[i + 1] == '\0')
             break;
-        draw_text(window, temp_text, font);
+        draw_text(temp_text, anime->font);
         sfRenderWindow_display(window);
         sfSleep(sfMilliseconds(100));
     }
     free(temp_text);
 }
 
-void load_text(sfText* text, sfMusic *music, sfMusic *music1, sfFont* font)
+void load_text(sfText* text, sfFont* font)
 {
     sfText_setFont(text, font);
     sfText_setCharacterSize(text, 50);
     sfText_setColor(text, sfWhite);
-    sfMusic_setVolume(music, 25);
-    sfMusic_setLoop(music, sfTrue);
-    sfMusic_play(music);
-    sfMusic_setVolume(music1, 150);
-    sfMusic_setLoop(music1, sfTrue);
-    sfMusic_play(music1);
 }
 
-void draw_for_real(sfRenderWindow* window)
+void set_erwin(anime_t *anime)
+{
+    anime->world = create_sprite("./Erwin/icee.png", (sfVector2f){1.3, 1},
+    (sfVector2f){0, 0});
+    anime->font = sfFont_createFromFile("./raleway/KONFUCF_.ttf");
+    anime->text = sfText_create();
+    load_text(anime->text, anime->font);
+}
+
+void draw_for_real(anime_t *anime)
 {
     char *dest = open_map("./Erwin/Text_for_print");
-    sfSprite *world = create_sprite("./Erwin/icee.png", (sfVector2f){0.5, 0.75},
-    (sfVector2f){1.75, 1.75});
-    sfMusic *music = sfMusic_createFromFile("./Erwin/Ost_hunter.ogg");
-    sfMusic *music1 = sfMusic_createFromFile("./Erwin/Voix.ogg");
-    sfFont* font = sfFont_createFromFile("./raleway/KONFUCF_.ttf");
-    sfText* text = sfText_create();
-    sfEvent event;
 
-    load_text(text, music, music1, font);
-    while (sfRenderWindow_isOpen(window)) {
-        sfRenderWindow_clear(window, sfBlack);
-        sfRenderWindow_drawSprite(window, world, NULL);
-        draw_text_char_by_char(window, dest, font);
-        sfRenderWindow_display(window);
-    }
-    sfText_destroy(text);
-    sfFont_destroy(font);
-    sfRenderWindow_destroy(window);
+    sfRenderWindow_drawSprite(window, anime->world, NULL);
+    draw_text_char_by_char(dest, anime);
+    free(dest);
 }

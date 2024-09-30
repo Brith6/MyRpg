@@ -184,6 +184,19 @@ void sound(char *src);
 void toggle_sound(void);
 void toggle_fullscreen(menu_t *menu);
 char *open_maps(const char *maps);
+void vlp(float num);
+void vlm(float num);
+
 //Erwin
-void draw_for_real(sfRenderWindow* window);
+typedef struct anime_s {
+    sfSprite *world;
+    sfMusic *music;
+    sfMusic *music1;
+    sfFont* font;
+    sfText* text;
+} anime_t;
+void set_erwin(anime_t *anime);
+//void load_text(sfText* text, /* sfMusic *music, sfMusic *music1, */ sfFont* font);
+void load_text(sfText* text, sfFont* font);
+void draw_for_real(anime_t *anime);
 #endif
