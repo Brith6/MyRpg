@@ -11,6 +11,7 @@
     #define SFTCFF sfTexture_createFromFile
     #define SFRW sfRenderWindow
     #define SIR sfIntRect
+    #define ENT sfKeyReturn
     #define MAP_WIDTH 1920
     #define MAP_HEIGHT 1920
     #include <string.h>

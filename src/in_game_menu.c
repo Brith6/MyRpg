@@ -8,47 +8,45 @@
 #include "../include/my.h"
 
 int i;
-int k;
 int l;
 sfMusic *musix;
 
 static void vol_plus(float num)
 {
-    /* float cur_vol = sfMusic_getVolume(musix);
-    float new_vol = cur_vol + num; */
+    float cur_vol = sfSound_getVolume(zic);
+    float new_vol = cur_vol + num;
 
     i++;
     if (i > 5)
         i = 5;
-    /* if (new_vol > 100)
+    if (new_vol > 100)
         new_vol = 100;
-    sfMusic_setVolume(musix, new_vol); */
+    sfSound_setVolume(zic, new_vol);
 }
 
 static void vol_moins(float num)
 {
-    /* float cur_vol = sfMusic_getVolume(musix);
-    float new_vol = cur_vol - num; */
+    float cur_vol = sfSound_getVolume(zic);
+    float new_vol = cur_vol - num;
 
     i--;
     if (i < 0)
         i = 0;
-    /* if (new_vol < 0)
+    if (new_vol < 0)
         new_vol = 0;
-    sfMusic_setVolume(musix, 0); */
+    sfSound_setVolume(zic, new_vol);
 }
 
 static void no_mute(void)
 {
-    i = k;
-    // sfMusic_setVolume(musix, 60);
+    i = 3;
+    sfSound_setVolume(zic, 60.0);
 }
 
 static void mute(void)
 {
-    k = i;
     i = 0;
-    // sfMusic_setVolume(musix, 0);
+    sfSound_setVolume(zic, 0.0);
 }
 
 static void handle_fps(SFRW **window)
@@ -92,7 +90,6 @@ void handle_event(SFRW **window, sfEvent *event)
         if (mouse.x >= 460 && mouse.x <= 490 &&
             mouse.y >= 580 && mouse.y <= 600) {
             esc = 1;
-            // principal(window, event);
         }
         handle_event_2(window, event, mouse);
         if (mouse.x >= 1116 && mouse.x <= 1300 &&
