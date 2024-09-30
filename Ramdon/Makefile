@@ -11,9 +11,12 @@ NAME		=	my_rpg
 
 SRC		=	src/*.c
 
-all:
-	$(CC) -g3 -lcsfml-graphics -lcsfml-window -lcsfml-system \
-	-lm $(SRC) -o $(NAME)
+CSFML		= -lcsfml-graphics -lcsfml-system -lcsfml-audio -lcsfml-window -lm
+
+all:		$(NAME)
+
+$(NAME):
+	$(CC) -o $(NAME) -Iinlude $(SRC) $(SRCC) $(CFLAGS) $(CPPFLAGS) $(CSFML)
 
 clean:
 		find -type f \( -name "*~" \) -exec rm {} \;
