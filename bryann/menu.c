@@ -55,8 +55,10 @@ void if_click(menu_t *menu, help_t *help, settings_t *set, anime_t *anime)
         if (event.type == sfEvtClosed)
             sfRenderWindow_close(window);
     }
-    if (opm == 1)
+    if (opm == 1) {
         main_play();
+        exit(0);
+    }
     if (opm == 2)
         sfRenderWindow_close(window);
     if (opm == 3)
@@ -129,13 +131,13 @@ void create_menu(menu_t *menu)
     menu->title = writing_on_paper1("WUKONG CELESTIAL QUEST",
         "./raleway/KONFUCF_.ttf", (sfVector2f){630, 150},
         (sfColor){0, 0, 0, 255});
-    menu->play = writing_on_paper1("Play", "./raleway/KONFUCF_.ttf",
+    menu->play = writing_on_paper1("Jouer", "./raleway/KONFUCF_.ttf",
         (sfVector2f){190, 350}, (sfColor){200, 200, 200, 255});
-    menu->settings = writing_on_paper1("Settings", "./raleway/KONFUCF_.ttf",
+    menu->settings = writing_on_paper1("Parametres", "./raleway/KONFUCF_.ttf",
         (sfVector2f){190, 450}, (sfColor){200, 200, 200, 255});
-    menu->help = writing_on_paper1("Help", "./raleway/KONFUCF_.ttf",
+    menu->help = writing_on_paper1("Aide", "./raleway/KONFUCF_.ttf",
         (sfVector2f){190, 550}, (sfColor){200, 200, 200, 255});
-    menu->quit = writing_on_paper1("Quit", "./raleway/KONFUCF_.ttf",
+    menu->quit = writing_on_paper1("Quitter", "./raleway/KONFUCF_.ttf",
         (sfVector2f){190, 650}, (sfColor){200, 200, 200, 255});
     menu->showop = create_sprite1("./pictures/showop.jpg",
         (sfVector2f){0.2, 0.2});
@@ -162,12 +164,13 @@ int main(int argc, char **argv)
     help_t *help = malloc(sizeof(help_t));
     anime_t *anime = malloc(sizeof(anime_t));
 
-    create_help(help);
-    create_menu(menu);
-    create_sets(menu, set);
     sound("./music/bgms.wav");
     window = sfRenderWindow_create(video_mode, "Menu",
     sfResize | sfClose, NULL);
+    start_cinematic(anime);
+    create_help(help);
+    create_menu(menu);
+    create_sets(menu, set);
     while (sfRenderWindow_isOpen(window)) {
         sfRenderWindow_clear(window, sfWhite);
         game_menu(menu, help, set);

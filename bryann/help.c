@@ -17,7 +17,7 @@ void create_help(help_t *help)
     (sfColor){0, 0, 0, 128}, (sfColor){200, 200, 200, 128});
     help->explain = writing_on_paper1(mes, "./raleway/KONFUCF_.ttf",
     (sfVector2f){285, 190}, (sfColor){0, 0, 0, 255});
-    help->back = writing_on_paper1("Back", "./raleway/KONFUCF_.ttf",
+    help->back = writing_on_paper1("Retour", "./raleway/KONFUCF_.ttf",
     (sfVector2f){66, 900}, (sfColor){0, 0, 0, 255});
 }
 

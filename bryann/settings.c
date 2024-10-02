@@ -132,17 +132,17 @@ static void create_sets1(settings_t *set)
         (sfVector2f){0, -200});
     set->soundm = init_button((sfVector2f){300, 135}, (sfVector2f){500, 300},
         (sfColor){0, 0, 0, 128}, (sfColor){200, 200, 200, 128});
-    set->sound = writing_on_paper1("Fullscreen", "./raleway/KONFUCF_.ttf",
+    set->sound = writing_on_paper1("Plein Ecran", "./raleway/KONFUCF_.ttf",
         (sfVector2f){360, 150}, (sfColor){0, 0, 0, 255});
-    set->on = writing_on_paper1("Enabled", "./raleway/KONFUCF_.ttf",
+    set->on = writing_on_paper1("Active", "./raleway/KONFUCF_.ttf",
         (sfVector2f){400, 225}, (sfColor){200, 200, 200, 255});
-    set->off = writing_on_paper1("Disabled", "./raleway/KONFUCF_.ttf",
+    set->off = writing_on_paper1("Desactive", "./raleway/KONFUCF_.ttf",
         (sfVector2f){400, 300}, (sfColor){200, 200, 200, 255});
     set->movem = init_button((sfVector2f){300, 535}, (sfVector2f){500, 300},
         (sfColor){0, 0, 0, 128}, (sfColor){200, 200, 200, 128});
     set->resom = init_button((sfVector2f){1100, 135}, (sfVector2f){500, 700},
         (sfColor){0, 0, 0, 128}, (sfColor){200, 200, 200, 128});
-    set->reso = writing_on_paper1("Sound/Volumes", "./raleway/KONFUCF_.ttf",
+    set->reso = writing_on_paper1("Son/Volumes", "./raleway/KONFUCF_.ttf",
         (sfVector2f){1160, 150}, (sfColor){0, 0, 0, 255});
     set->r1 = writing_on_paper1("On", "./raleway/KONFUCF_.ttf",
         (sfVector2f){1200, 225}, (sfColor){200, 200, 200, 255});
@@ -161,7 +161,7 @@ void create_sets(menu_t *menu, settings_t *set)
         (sfVector2f){360, 560}, (sfColor){0, 0, 0, 255});
     set->fpsg = writing_on_paper1("30  60  120", "./raleway/KONFUCF_.ttf",
         (sfVector2f){400, 630}, (sfColor){200, 200, 200, 255});
-    set->back = writing_on_paper1("Back", "./raleway/KONFUCF_.ttf",
+    set->back = writing_on_paper1("Retour", "./raleway/KONFUCF_.ttf",
         (sfVector2f){66, 900}, (sfColor){0, 0, 0, 255});
     menu->showop = create_sprite1("./pictures/showop.jpg",
         (sfVector2f){0.2, 0.2});

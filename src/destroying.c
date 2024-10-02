@@ -40,6 +40,8 @@ void freezer(player_t *hero)
     pnjs->p_3 = NULL;
     free(pnjs->p_4);
     pnjs->p_4 = NULL;
+    free(pnjs->p_4);
+    pnjs->p_4 = NULL;
     free(pnjs);
     pnjs = NULL;
 }

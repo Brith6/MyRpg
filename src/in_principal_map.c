@@ -12,16 +12,31 @@ void in_principal_map(sfRenderWindow **window, player_t *hero, sfEvent *event)
     sfRenderWindow_clear(*window, sfBlack);
     display_principal_map(*window);
     check_abord(*window, hero, pnjs->p_1);
+    check_abord(*window, hero, pnjs->p_5);
     if (convers == sfTrue) {
         sfRenderWindow_setView(*window, hero->view);
         draw_pnj1(*window);
         draw_persos(*window, hero);
     }
+    if (conver == sfTrue) {
+        sfRenderWindow_setView(*window, hero->view);
+        draw_pnj5(*window);
+        draw_persos(*window, hero);
+    }
     if (convers == sfFalse) {
-        for (; pnjs->p_1->i <= pnjs->p_1->max; pnjs->p_1->i++)
-            converse(window, event);
-        pnjs->p_1->i = 4;
-        message(*window, hero);
+        for (; pnjs->p_1->i <= pnjs->p_1->max; pnjs->p_1->i++) {
+            converse(window, event, pnjs->p_1);
+            draw_persos(*window, hero);
+        }
+        pnjs->p_1->i = pnjs->p_1->max;
+        message(*window, hero, pnjs->p_1);
+    } else if (conver == sfFalse) {
+        for (; pnjs->p_5->i <= pnjs->p_5->max; pnjs->p_5->i++) {
+            converse(window, event, pnjs->p_5);
+            draw_persos(*window, hero);
+        }
+        pnjs->p_5->i = pnjs->p_5->max;
+        message(*window, hero, pnjs->p_5);
     }
     check_collisions(*window, hero, pnjs->p_2);
     if (pnjs->p_2->is_alive)

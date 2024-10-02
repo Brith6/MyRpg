@@ -47,4 +47,5 @@ void init_pnjs(void)
     init_pnj_2();
     init_pnj_3();
     init_pnj_4();
+    init_pnj_5();
 }

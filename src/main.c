@@ -11,6 +11,7 @@ int attack;
 int esc;
 all_pnj_t *pnjs;
 sfBool convers;
+sfBool conver;
 sfSprite *collision_sprite;
 sfImage *collision_map;
 sfSprite *tree_sprite;
@@ -39,6 +40,7 @@ void main_play(void)
 
     init_pnjs();
     convers = sfTrue;
+    conver = sfTrue;
     collision_sprite = create_collision_sprite("pictures/collisionmap.png");
     collision_map = sfTexture_copyToImage
     (sfSprite_getTexture(collision_sprite));
@@ -46,5 +48,4 @@ void main_play(void)
     tree_map = sfTexture_copyToImage(sfSprite_getTexture(tree_sprite));
     sfRenderWindow_setFramerateLimit(window, 100);
     principal(window, &event);
-    sfRenderWindow_destroy(window);
 }

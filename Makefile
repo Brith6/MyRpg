@@ -11,11 +11,12 @@ NAME		=	my_rpg
 
 CPPFLAGS	= -Iinclude
 
-CSFML		= -lcsfml-graphics -lcsfml-system -lcsfml-audio -lcsfml-window -lm
+CSFML		= -lcsfml-graphics -lcsfml-system -lcsfml-audio -lcsfml-window -lm -g3
 
 SRC		= src/*.c
 
-SRCC		= bryann/*.c
+SRCC		= bryann/*.c \
+			Erwin/*.c
 
 all:		$(NAME)
 

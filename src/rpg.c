@@ -36,6 +36,7 @@ static void handle_acts(SFRW *window, sfEvent *event, player_t *hero)
             event->key.code == sfKeyDown || event->key.code == sfKeyRight) {
             hero->a = sfFalse;
             convers = sfTrue;
+            conver = sfTrue;
             handle_move(window, event, hero);
         }
         if (event->key.code == sfKeyA || attack == 1) {
@@ -43,8 +44,10 @@ static void handle_acts(SFRW *window, sfEvent *event, player_t *hero)
             attack = 1;
             handle_attack(window, event, hero);
         }
-        if (event->key.code == sfKeyE)
-            message(window, hero);
+        if (event->key.code == sfKeyE) {
+            message(window, hero, pnjs->p_1);
+            message(window, hero, pnjs->p_5);
+        }
         if (event->key.code == sfKeyEscape)
             open_menu(&window, event, hero);
     }
@@ -85,7 +88,7 @@ void check_abord(SFRW *window, player_t *hero, pnj_t *p)
     sfVector2f sit = sfSprite_getPosition(p->pnj);
     float distance = sqrt(pow((pos.x - sit.x), 2) + pow((pos.y - sit.y), 2));
 
-    if (distance <= 100 && convers == sfTrue) {
+    if (distance <= 100 && (convers == sfTrue || conver == sfTrue)) {
         spr = sfSprite_create();
         text = SFTCFF("./pictures/E_nuage.png", NULL);
         sfSprite_setPosition(spr, (sfVector2f){sit.x + 15, sit.y - 60});
@@ -94,18 +97,6 @@ void check_abord(SFRW *window, player_t *hero, pnj_t *p)
         sfRenderWindow_drawSprite(window, spr, NULL);
     }
 }
-
-/*void check_collisions(SFRW *window, player_t *hero, pnj_t *p)
-{
-    sfVector2f pos = sfSprite_getPosition(hero->walk);
-   /8 sfVector2f sit = sfSprite_getPosition(p->pnj);
-    float distance = sqrt(pow((pos.x - sit.x), 2) + pow((pos.y - sit.y), 2));
-
-    if (distance <= 200)
-        p->col = sfTrue;
-    if (p->col == sfTrue)
-        here_we_go(window, hero, p, 448);
-}*/
 
 static void display_game_over(SFRW *window, player_t *hero)
 {
@@ -213,9 +204,9 @@ int principal(SFRW *window, sfEvent *event)
         handle_attack(window, event, hero);
         in_principal_map(&window, hero, event);
         sfRenderWindow_display(window);
-    }
+    }/* 
     destroy1(hero);
     freezer(hero);
-    sfView_destroy(hero->view);
+    sfView_destroy(hero->view); */
     return 0;
 }
