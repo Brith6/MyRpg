@@ -26,14 +26,14 @@ void in_principal_map(sfRenderWindow **window, player_t *hero, sfEvent *event)
     if (convers == sfFalse) {
         for (; pnjs->p_1->i <= pnjs->p_1->max; pnjs->p_1->i++) {
             converse(window, event, pnjs->p_1);
-            draw_persos(*window, hero);
+            // draw_persos(*window, hero);
         }
         pnjs->p_1->i = pnjs->p_1->max;
         message(*window, hero, pnjs->p_1);
     } else if (conver == sfFalse) {
         for (; pnjs->p_5->i <= pnjs->p_5->max; pnjs->p_5->i++) {
             converse(window, event, pnjs->p_5);
-            draw_persos(*window, hero);
+            // draw_persos(*window, hero);
         }
         pnjs->p_5->i = pnjs->p_5->max;
         message(*window, hero, pnjs->p_5);

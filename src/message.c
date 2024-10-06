@@ -30,7 +30,7 @@ void display_text_char_by_char(SFRW *window, sfEvent *event, pnj_t *p)
         sfText_setString(text, temp);
         sfRenderWindow_drawText(window, text, NULL);
         sfRenderWindow_display(window);
-        sfSleep((sfTime){0.05 * 1000000});
+        sfSleep(sfMilliseconds(10));
     }
     // free(temp);
     sfText_destroy(text);

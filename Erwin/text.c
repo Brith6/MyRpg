@@ -72,7 +72,7 @@ void draw_text_char_by_char(char *text, anime_t *anime)
         }
         draw_text(temp_text, anime->font);
         sfRenderWindow_display(window);
-        sfSleep(sfMilliseconds(5));
+        sfSleep(sfMilliseconds(10));
     }
     free(temp_text);
 }

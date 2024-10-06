@@ -165,7 +165,7 @@ int main(int argc, char **argv)
     anime_t *anime = malloc(sizeof(anime_t));
 
     sound("./music/bgms.wav");
-    window = sfRenderWindow_create(video_mode, "Menu",
+    window = sfRenderWindow_create(video_mode, "Our_RPG",
     sfResize | sfClose, NULL);
     start_cinematic(anime);
     create_help(help);
