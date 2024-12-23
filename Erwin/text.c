@@ -46,7 +46,7 @@ static void draw_text(char *text, sfFont* font)
     sfText_setFont(sf_text, font);
     sfText_setCharacterSize(sf_text, 35);
     sfRenderWindow_drawText(window, sf_text, NULL);
-    sfText_destroy(sf_text);
+    //sfText_destroy(sf_text);
 }
 
 void draw_text_char_by_char(char *text, anime_t *anime)

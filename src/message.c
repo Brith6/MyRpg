@@ -33,8 +33,8 @@ void display_text_char_by_char(SFRW *window, sfEvent *event, pnj_t *p)
         sfSleep(sfMilliseconds(10));
     }
     // free(temp);
-    sfText_destroy(text);
-    sfFont_destroy(font);
+    /* sfText_destroy(text); */
+    /* sfFont_destroy(font); */
 }
 
 void converse(sfRenderWindow **window, sfEvent *event, pnj_t *p)
